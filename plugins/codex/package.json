@@ -1,0 +1,25 @@
+{
+  "name": "opencode-codex-plugin",
+  "version": "1.0.6",
+  "type": "module",
+  "description": "Use Codex from OpenCode to review code or delegate tasks.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "exports": {
+    ".": "./server.js"
+  },
+  "files": [
+    "server.js",
+    "scripts",
+    "prompts",
+    "schemas",
+    "skills",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "^2.6.7"
+  }
+}

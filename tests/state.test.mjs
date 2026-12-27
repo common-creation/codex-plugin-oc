@@ -40,6 +40,26 @@ test("resolveStateDir uses CLAUDE_PLUGIN_DATA when it is provided", () => {
   }
 });
 
+test("resolveStateDir uses CODEX_COMPANION_DATA_DIR when it is provided", () => {
+  const workspace = makeTempDir();
+  const pluginDataDir = makeTempDir();
+  const previousDataDir = process.env.CODEX_COMPANION_DATA_DIR;
+  process.env.CODEX_COMPANION_DATA_DIR = pluginDataDir;
+
+  try {
+    const stateDir = resolveStateDir(workspace);
+
+    assert.equal(stateDir.startsWith(path.join(pluginDataDir, "state")), true);
+    assert.match(path.basename(stateDir), /.+-[a-f0-9]{16}$/);
+  } finally {
+    if (previousDataDir == null) {
+      delete process.env.CODEX_COMPANION_DATA_DIR;
+    } else {
+      process.env.CODEX_COMPANION_DATA_DIR = previousDataDir;
+    }
+  }
+});
+
 test("saveState prunes dropped job artifacts when indexed jobs exceed the cap", () => {
   const workspace = makeTempDir();
   const stateFile = resolveStateFile(workspace);
